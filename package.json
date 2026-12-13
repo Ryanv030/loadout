@@ -1,0 +1,36 @@
+{
+  "name": "loadout-desktop",
+  "private": true,
+  "version": "0.2.0",
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "setup": "node setup.mjs",
+    "build": "node mac/build.mjs",
+    "preview": "node share/build.mjs",
+    "smoke": "node mac/smoke.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run typecheck && vitest run src && node test.mjs"
+  },
+  "dependencies": {
+    "@electron/packager": "20.3.0",
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "smol-toml": "1.9.1",
+    "@fontsource-variable/nunito": "5.3.0",
+    "lucide-react": "1.73.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "vite": "8.3.8",
+    "vitest": "4.1.12",
+    "sharp": "0.35.5",
+    "tailwindcss": "4.3.5",
+    "@tailwindcss/postcss": "4.3.5",
+    "typescript": "6.0.3",
+    "@types/node": "24.19.2",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "electron": "45.2.2"
+  }
+}

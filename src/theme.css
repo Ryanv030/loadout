@@ -1,0 +1,71 @@
+@import "./loadout.css";
+
+.ag {
+  --background: #fdfcfd;
+  --foreground: #211f26;
+  --card: #ffffff;
+  --card-foreground: #211f26;
+  --muted: #f2eff3;
+  --muted-foreground: #65636d;
+  --border: #e3dfe6;
+  --input: #e3dfe6;
+  --primary: #5b57d1;
+  --primary-foreground: #ffffff;
+  --ring: #5b57d1;
+  /* The quiet violet behind a folder's letter, and violet small text. */
+  --ag-subtle: #e6e7ff;
+  --ag-text: #5753c6;
+  --ag-warn-bg: #f6e4c8;
+  --ag-warn-text: #6b5329;
+  --ag-warn-border: #eacea1;
+  --ag-warn-dot: #d97706;
+  --ag-ok-bg: #e7f6ec;
+  --ag-ok-text: #1c6b3d;
+  --ag-ok-border: #bfe4cb;
+  --ag-ok-dot: #16a34a;
+  --ag-bad-bg: #fdecec;
+  --ag-bad-text: #992626;
+  --ag-bad-border: #f5c2c2;
+  --ag-bad-dot: #dc2626;
+  --ag-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  background: var(--background);
+  color: var(--foreground);
+  font-family: "Nunito Variable", ui-rounded, "SF Pro Rounded", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+body:has(.ag) {
+  background: #fdfcfd;
+}
+
+@media (prefers-color-scheme: dark) {
+  .ag {
+    --background: #121113;
+    --foreground: #eeeef0;
+    --card: #1a191b;
+    --card-foreground: #eeeef0;
+    --muted: #232225;
+    --muted-foreground: #b5b2bc;
+    --border: #323035;
+    --input: #323035;
+    --primary: #7a76e6;
+    --primary-foreground: #ffffff;
+    --ring: #7a76e6;
+    --ag-subtle: #262a65;
+    --ag-text: #b1a9ff;
+    --ag-warn-bg: #342710;
+    --ag-warn-text: #c79c55;
+    --ag-warn-border: #443317;
+    --ag-warn-dot: #f59e0b;
+    --ag-ok-bg: #12291c;
+    --ag-ok-text: #6ee7a0;
+    --ag-ok-border: #1e4630;
+    --ag-ok-dot: #22c55e;
+    --ag-bad-bg: #331618;
+    --ag-bad-text: #f89393;
+    --ag-bad-border: #522326;
+    --ag-bad-dot: #ef4444;
+    --ag-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+  }
+  body:has(.ag) {
+    background: #121113;
+  }
+}

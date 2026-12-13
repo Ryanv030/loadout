@@ -1,0 +1,20 @@
+body { margin: 0; overscroll-behavior-x: none; }
+.welcome { min-height: 100vh; display: grid; align-content: center; justify-items: center; padding: 30px; }
+.welcome-card { max-width: 624px; background: var(--lo-paper); border: 1px solid var(--lo-line); border-radius: 26px; box-shadow: 0 12px 60px #1816340b; overflow: hidden; }
+.welcome-head { position: relative; padding: 32px; background: var(--lo-tint); border-bottom: 1px solid var(--lo-line); }
+.welcome-head p { margin-top: 8px; }
+.welcome-head .lo-machine { width: 235px; right: 12px; top: 22px; max-width: none; }
+.welcome-actions { display: grid; padding: 14px; gap: 4px; }
+.welcome-actions button { display: flex; align-items: center; gap: 16px; padding: 16px; border-radius: 16px; color: var(--lo-dim); text-align: left; }
+.welcome-actions button:hover { background: var(--lo-ground); }
+.welcome-actions button:disabled { opacity: .65; }
+.welcome-actions button > span:first-child { flex: none; padding: 12px; border-radius: 14px; background: var(--lo-soft); color: var(--lo-ink); }
+.welcome-actions button:first-child > span:first-child { background: var(--lo-orange); color: #222331; }
+.welcome-actions strong { display: block; color: var(--lo-ink); font-size: 17px; font-weight: 820; margin-bottom: 2px; }
+.welcome-actions span + span { flex: 1; }
+.welcome-foot, .workspace-bar { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 680; color: var(--lo-dim); }
+.welcome-foot { margin-top: 20px; }
+.welcome-actions [role=alert], .workspace > [role=alert] { padding: 12px 16px; border-radius: 12px; color: var(--ag-bad-text); background: var(--ag-bad-bg); }
+.workspace { max-width: 1280px; margin: auto; padding: 16px 32px 56px; }
+.workspace-bar { margin-bottom: 22px; justify-content: space-between; }
+.workspace-bar button { font-size: 13px; }

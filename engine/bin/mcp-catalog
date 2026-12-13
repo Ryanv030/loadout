@@ -1,0 +1,13 @@
+#!/bin/sh
+# mcp-catalog <command>: runs src/cli.ts with the Node selected at setup. Safe to link into a folder on PATH.
+self="$0"
+while [ -L "$self" ]; do
+  link=$(readlink "$self")
+  case "$link" in /*) self="$link" ;; *) self="$(dirname "$self")/$link" ;; esac
+done
+here=$(cd "$(dirname "$self")/.." && pwd -P)
+node="$here/node"
+[ -x "$node" ] || node=$(cat "${MCP_CATALOG_RUN_DIR:-$HOME/.${MCP_CATALOG_KC_SERVICE:-mcp-catalog}/run}/node-path" 2>/dev/null)
+[ -x "$node" ] || node=$(command -v node 2>/dev/null)
+[ -x "$node" ] || { echo "mcp-catalog: could not find node" >&2; exit 1; }
+exec "$node" --disable-warning=ExperimentalWarning "$here/src/cli.ts" "$@"

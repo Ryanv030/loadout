@@ -1,0 +1,82 @@
+#!/bin/sh
+# What an agent starts for a catalog server:  mcp-connect <server name>
+# It joins the shared background bridge through a local socket, starting that bridge first if needed.
+# This process is a plain pipe (about 1 MB). No login, address or key passes through an agent's config.
+#
+# mcp-connect --parked <server name> [folder|thread] is what bin/mcp-run turns into when a local server
+# is not on for the session's folder, or is switched off for its thread: the bridge answers for it and
+# offers no tools, and the server's program is not started.
+parked=""
+why=""
+if [ "$1" = "--parked" ]; then
+  parked="$2"
+  name="_parked"
+  case "$parked" in
+    ''|*[!a-z0-9_-]*) echo "usage: mcp-connect --parked <server name> [folder|thread]" >&2; exit 2 ;;
+  esac
+  case "$3" in
+    folder) why="folder" ;;
+    *) why="thread" ;;
+  esac
+else
+  name="$1"
+  case "$name" in
+    ''|*[!a-z0-9_-]*) echo "usage: mcp-connect <server name>" >&2; exit 2 ;;
+  esac
+fi
+here=$(cd "$(dirname "$0")/.." && pwd -P)
+run="${MCP_CATALOG_RUN_DIR:-$HOME/.${MCP_CATALOG_KC_SERVICE:-mcp-catalog}/run}"
+sock="$run/$name.sock"
+
+alive() {
+  pid=$(cat "$run/daemon.pid" 2>/dev/null) && [ -n "$pid" ] && kill -0 "$pid" 2>/dev/null
+}
+
+if ! alive || [ ! -S "$sock" ]; then
+  node="$here/node"
+  [ -x "$node" ] || node=$(cat "$run/node-path" 2>/dev/null)
+  [ -x "$node" ] || node=$(command -v node 2>/dev/null)
+  if [ ! -x "$node" ]; then
+    for c in "$HOME/.local/bin/node" /opt/homebrew/bin/node /usr/local/bin/node; do
+      [ -x "$c" ] && node="$c" && break
+    done
+  fi
+  [ -x "$node" ] || { echo "mcp-connect: could not find node. Run 'mcp-catalog status' once from a terminal." >&2; exit 1; }
+  if ! "$node" --disable-warning=ExperimentalWarning "$here/src/cli.ts" daemon start "$name" >&2; then
+    # A server that is not on here has nothing to fall back to: better no connection than its program started.
+    [ -n "$parked" ] && { echo "mcp-connect: the shared bridge would not start, and $parked is not on here." >&2; exit 1; }
+    # The shared bridge would not start: serve this one connection in its own process instead.
+    exec "$node" --disable-warning=ExperimentalWarning "$here/src/cli.ts" bridge "$name"
+  fi
+fi
+
+# The first line tells the bridge where this connection comes from. The bridge never passes it on.
+# - the folder the session runs in: a server is on for the folders the catalog names, in every agent
+# - the thread, inside one (T3 Code names it): a server switched off for that one thread shows no tools there
+thread="${MCP_CATALOG_THREAD:-${T3CODE_THREAD_ID:-}}"
+# An app may name a thread with other characters (T3 Code names a thread started by its command
+# "mcp:<uuid>"): each byte outside the set is read as "_", the same way src/threads.ts does it.
+# A name over 80 characters is no thread at all.
+# Always through tr in the C locale when there is an id: a shell pattern would let an accented letter
+# through under a UTF-8 locale. The length is counted in bytes for the same reason.
+if [ -n "$thread" ]; then
+  thread=$(printf '%s' "$thread" | LC_ALL=C tr -c 'A-Za-z0-9_-' '_')
+  [ "$(printf '%s' "$thread" | LC_ALL=C wc -c | tr -d ' ')" -le 80 ] || thread=""
+fi
+# Left out if it would need escaping. A connection with no folder gets the "everywhere" servers only.
+folder=$(pwd -P 2>/dev/null)
+case "$folder" in
+  *[\"\\]*|*[[:cntrl:]]*) folder="" ;;
+esac
+# The agent's own name for its session, when it gives one, so a screen can show the thread's title.
+session="${CLAUDE_CODE_SESSION_ID:-}"
+case "$session" in
+  *[!A-Za-z0-9_-]*) session="" ;;
+esac
+# Set by `mcp-catalog probe`: a check that the server answers, from wherever it is run.
+probe="false"
+[ "${MCP_CATALOG_PROBE:-}" = "1" ] && probe="true"
+{
+  printf '{"jsonrpc":"2.0","method":"notifications/mcp-catalog/hello","params":{"thread":"%s","folder":"%s","parked":"%s","why":"%s","session":"%s","probe":%s}}\n' "$thread" "$folder" "$parked" "$why" "$session" "$probe"
+  exec /bin/cat
+} | /usr/bin/nc -U "$sock"

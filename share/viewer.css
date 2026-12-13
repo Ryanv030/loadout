@@ -1,0 +1,23 @@
+#root { max-width: 1240px; padding: 36px 32px; margin: auto; }
+#root .lo-head { gap: 14px; }
+.badge { color: var(--lo-dim); background: var(--lo-soft); font-weight: 760; font-size: 12px; border-radius: 99px; padding: 5px 11px; }
+.actions { margin-left: auto; display: flex; gap: 10px; flex-wrap: wrap; }
+#root .intro { padding-block: 16px; }
+.intro .lo-info p { max-width: 540px; margin-top: 6px; }
+#root footer { display: flex; gap: 6px; align-items: center; justify-content: center; color: var(--lo-dim); font-size: 13px; margin-top: 32px; }
+@media (max-width: 840px) {
+  #root { padding: 18px 14px; }
+  .lo .lo-tools { width: 100%; }
+  .lo .lo-views { justify-content: start; }
+}
+@media (max-width: 600px) {
+  .actions { margin: 0; width: 100%; }
+  .actions > button { flex: 1; }
+  #root .intro { padding: 16px; }
+  .intro h2 { font-size: 20px; }
+  .lo .lo-select select { max-width: 138px; padding-inline: 9px 22px; }
+  .lo .lo-views { gap: 12px; padding: 0; }
+}
+.credits { margin: -8px auto 32px; width: min(90%, 720px); font-size: 12px; color: var(--muted-foreground); }
+.credits summary { cursor: pointer; text-align: center; }
+.credits pre { white-space: pre-wrap; overflow-wrap: anywhere; margin-top: 16px; }

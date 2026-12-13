@@ -1,0 +1,20 @@
+#!/bin/sh
+# What an agent starts for a local catalog server:  mcp-run <server name>
+# The command, its settings and its keys come from the catalog and the Keychain when it starts, so an
+# agent's config holds this one line and nothing else. The process becomes the server itself.
+name="$1"
+case "$name" in
+  ''|*[!a-z0-9_-]*) echo "usage: mcp-run <server name>" >&2; exit 2 ;;
+esac
+here=$(cd "$(dirname "$0")/.." && pwd -P)
+run="${MCP_CATALOG_RUN_DIR:-$HOME/.${MCP_CATALOG_KC_SERVICE:-mcp-catalog}/run}"
+node="$here/node"
+[ -x "$node" ] || node=$(cat "$run/node-path" 2>/dev/null)
+[ -x "$node" ] || node=$(command -v node 2>/dev/null)
+if [ ! -x "$node" ]; then
+  for c in "$HOME/.local/bin/node" /opt/homebrew/bin/node /usr/local/bin/node; do
+    [ -x "$c" ] && node="$c" && break
+  done
+fi
+[ -x "$node" ] || { echo "mcp-run: could not find node. Run 'mcp-catalog status' once from a terminal." >&2; exit 1; }
+exec "$node" --disable-warning=ExperimentalWarning "$here/src/cli.ts" run "$name"

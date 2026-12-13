@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 48 48">
+  <rect x="4" y="4.5" width="40" height="40" rx="9" fill="#222331" opacity=".18"/>
+  <rect x="4" y="4" width="40" height="40" rx="9" fill="#fff6e9"/>
+  <g transform="translate(6 6) scale(.75)" stroke="#222331" stroke-width="2" stroke-linejoin="round">
+    <g id="layer">
+      <path d="M4 29 24 19l20 10v5L24 44 4 34Z" fill="#ed672f"/>
+      <path d="m4 29 20-10 20 10-20 10Z" fill="#fff"/>
+    </g>
+    <use href="#layer" y="-8"/>
+    <path d="M4 13 24 3l20 10v5L24 28 4 18Z" fill="#ed672f"/>
+    <path d="M4 13 24 3l20 10-20 10Z" fill="#ff8d4e"/>
+    <path d="m16 13 8-4 8 4-8 4Z" fill="#fff7e8" stroke="none"/>
+  </g>
+</svg>
